@@ -1012,6 +1012,10 @@ class CommandLineInterface(PicklableArgumentParser, Logged):
             cmdfunc = self._main
             main = True
             cmdname = "MAIN"
+        elif cmdfunc is None:
+            # The command path ends at a group with no handler of its own.
+            self.get_nested_subparser(*cmdname).print_help()
+            return
         else:
             main = False
 
